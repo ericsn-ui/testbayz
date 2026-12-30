@@ -1,0 +1,151 @@
+/* Kit used by the keyboard */
+.kbwrap {
+  overflow-x: auto;
+  padding-bottom: 6px;
+}
+
+.kb {
+  display: flex;
+  gap: 14px;
+  min-width: 880px;
+  align-items: flex-start;
+}
+
+.kb-mech {
+  min-width: 740px;
+  max-width: 980px;
+}
+
+.kb-mini {
+  min-width: 640px;
+  max-width: 780px;
+}
+
+.kb-ergo,
+.kb-fold {
+  min-width: 0;
+  width: max-content;
+  padding: 20px 22px 46px;
+  --u: 36px;
+}
+
+.kb-fold {
+  --u: 40px;
+  gap: 30px;
+}
+
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.kr {
+  display: flex;
+  gap: 5px;
+}
+
+.k {
+  flex: var(--w, 1) 1 0;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #555;
+  border-radius: 4px;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.kb .half .k {
+  flex: 0 0 calc(var(--w) * var(--u));
+  min-width: 0;
+}
+
+.half.r .kr {
+  justify-content: flex-end;
+}
+
+.half.l {
+  transform: rotate(6deg);
+}
+
+.half.r {
+  transform: rotate(-6deg);
+}
+
+.kb-ergo .num {
+  flex: 0 0 172px;
+  margin-left: 8px;
+}
+
+.k.gap {
+  border-color: transparent;
+}
+
+.k.game {
+  border: 2px solid var(--orange);
+}
+
+.k.na {
+  border-style: dashed;
+  opacity: 0.45;
+}
+
+.k.done {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--paper);
+}
+
+.k.down {
+  background: var(--orange);
+  color: var(--ink);
+  border-color: var(--orange);
+}
+
+.main {
+  flex: 15 1 0;
+}
+
+.nav {
+  flex: 3 1 0;
+}
+
+.num {
+  flex: 4 1 0;
+}
+
+/* Keyboard mechanical sound pack bar */
+.kb-sound-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2) var(--s3);
+  padding-top: var(--s3);
+  border-top: 1px solid #ffffff22;
+}
+
+.kb-sound-bar select:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.kb-vol {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  font-size: 14px;
+  font-weight: 500;
+  color: #cfcfcf;
+}
+
+.kb-vol input[type=range] {
+  width: 112px;
+}
+
+.kb-vol output {
+  min-width: 40px;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+}

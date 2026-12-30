@@ -1,0 +1,130 @@
+/* Page frame & navigation */
+.skip {
+  position: absolute;
+  left: var(--s3);
+  top: -80px;
+  z-index: 30;
+  padding: var(--s2) var(--s3);
+  background: var(--ink);
+  color: #fff;
+}
+
+.skip:focus {
+  top: var(--s3);
+}
+
+h1:focus,
+#app:focus {
+  outline: none;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  border-bottom: 1px solid var(--ink);
+}
+
+.brand {
+  display: flex;
+  gap: var(--s2);
+  align-items: center;
+  padding: var(--s4) var(--s5);
+  border-right: 1px solid var(--ink);
+  text-decoration: none;
+  font: 22px var(--display);
+}
+
+.brand svg {
+  width: 30px;
+  height: 30px;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  padding: 0 var(--s4);
+}
+
+.navlink {
+  font-weight: 500;
+  font-size: 15px;
+  text-decoration: none;
+  padding: var(--s2);
+}
+
+.navlink[aria-current=page] {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 2px;
+}
+
+.frame {
+  margin: 0 var(--s4);
+  border: solid var(--ink);
+  border-width: 0 1px;
+  padding: 0 clamp(16px, 4.5vw, 64px);
+  min-height: calc(100vh - 160px);
+}
+
+.notch {
+  display: block;
+  width: calc(100% - 48px);
+  height: 48px;
+  margin: 0 var(--s4) var(--s5);
+  overflow: visible;
+}
+
+.notch path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+@media (max-width: 560px) {
+  .navlink.wide {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .frame {
+    margin: 0 10px;
+    padding: 0 var(--s2);
+  }
+  .notch {
+    margin: 0 10px var(--s2);
+    width: calc(100% - 20px);
+  }
+  .brand {
+    padding: var(--s3);
+    font-size: 17px;
+    gap: var(--s1);
+  }
+  nav {
+    padding: 0 var(--s2);
+    gap: var(--s1);
+  }
+  .navlink {
+    font-size: 13px;
+    padding: var(--s2) var(--s1);
+  }
+}
+
+@media (max-width: 380px) {
+  .brand {
+    padding: var(--s2);
+    font-size: 15px;
+  }
+  .brand svg {
+    display: none;
+  }
+  nav .btn {
+    padding: 0 var(--s2);
+  }
+  nav .btn.dot::before {
+    display: none;
+  }
+}

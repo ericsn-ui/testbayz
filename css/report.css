@@ -1,0 +1,292 @@
+/* Guided check, report & sharing */
+.progress {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s3);
+  padding-top: var(--s4);
+}
+
+.progress ol {
+  display: flex;
+  flex: 1 1 260px;
+  gap: var(--s1);
+  list-style: none;
+  flex-wrap: wrap;
+}
+
+.progress li {
+  flex: 1 1 56px;
+  border-top: 6px solid #0e0e0e40;
+  text-align: center;
+  font-size: 13px;
+}
+
+.progress li a {
+  display: block;
+  padding: var(--s1) 0;
+  text-decoration: none;
+}
+
+.progress li.here {
+  border-color: var(--ink);
+  font-weight: 500;
+}
+
+.progress li.pass {
+  border-color: var(--ok);
+}
+
+.progress li.fail {
+  border-color: var(--bad);
+}
+
+.progress li.here a {
+  text-decoration: underline;
+}
+
+.progress li.pass a::after {
+  content: " \2713" / "";
+}
+
+.progress li.fail a::after {
+  content: " !" / "";
+}
+
+.note {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: var(--s4);
+}
+
+.note input {
+  height: var(--control);
+  width: 100%;
+  padding: 0 var(--s3);
+  border: 1px solid #0e0e0e99;
+  border-radius: var(--radius);
+  background: var(--paper);
+  font-weight: 400;
+  font-size: 15px;
+}
+
+.sheet {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+  padding: var(--s4);
+  margin-bottom: var(--s6);
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+}
+
+.sheet h2 {
+  font-size: 18px;
+  margin-bottom: var(--s1);
+}
+
+.sheet .msg {
+  color: var(--ink);
+}
+
+.sheet .msg.err {
+  color: #8e1b1b;
+  font-weight: 500;
+}
+
+fieldset {
+  border: 0;
+}
+
+legend {
+  font: 18px var(--display);
+  margin-bottom: var(--s2);
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: var(--control);
+  padding: 0 var(--s3);
+  border: 1px solid #0e0e0e66;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.choice:has(:checked) {
+  border-color: var(--ink);
+  background: #0fd3c533;
+}
+
+.choice input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--ink);
+}
+
+.checks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: var(--s2);
+}
+
+.results {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  margin-bottom: var(--s5);
+}
+
+.results li {
+  background: var(--paper);
+  border-left: 6px solid #777;
+  border-radius: var(--radius);
+  padding: var(--s3) var(--s4);
+}
+
+.results li.pass {
+  border-color: var(--ok);
+}
+
+.results li.fail {
+  border-color: var(--bad);
+}
+
+.results .seg {
+  margin: var(--s2) 0;
+}
+
+.rhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--s3);
+}
+
+.rhead h2 {
+  font-size: 17px;
+}
+
+.rhead a {
+  text-decoration: none;
+}
+
+.detail {
+  color: #444;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.detail:empty {
+  display: none;
+}
+
+.results .note {
+  margin: var(--s2) 0 0;
+}
+
+.results .note input {
+  background: #fff;
+}
+
+/* Sharing */
+.share {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  align-items: flex-start;
+  border-top: 1px solid var(--ink);
+  padding: var(--s4) 0 var(--s6);
+}
+
+.share h2 {
+  font-size: 22px;
+  margin-top: var(--s3);
+}
+
+.share .note {
+  align-self: stretch;
+  max-width: 560px;
+  margin: 0;
+}
+
+.share .msg {
+  color: var(--ink);
+}
+
+.share .msg.err {
+  color: #8e1b1b;
+}
+
+#card {
+  display: block;
+  height: auto;
+  max-width: 100%;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+}
+
+#card.square,
+#card:not(.story) {
+  width: 360px;
+}
+
+#card.story {
+  width: 270px;
+}
+
+@media (max-width: 520px) {
+  .share .btn {
+    white-space: normal;
+    text-align: center;
+    height: auto;
+    min-height: var(--control);
+    padding-block: var(--s2);
+  }
+  .share > .btn {
+    align-self: stretch;
+  }
+}
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  body > header,
+  body > footer,
+  #content,
+  .notch,
+  .skip,
+  .noprint,
+  .note:has(input:placeholder-shown) {
+    display: none !important;
+  }
+  body {
+    min-height: 0;
+  }
+  .frame {
+    margin: 0;
+    border: 0;
+    padding: 0 var(--s4);
+    min-height: 0;
+  }
+  .testhead {
+    padding-top: var(--s4);
+  }
+  .results li {
+    break-inside: avoid;
+  }
+  .note input {
+    border: 0;
+    padding: 0;
+    height: auto;
+    background: transparent !important;
+  }
+}

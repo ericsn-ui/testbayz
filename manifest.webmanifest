@@ -1,0 +1,9 @@
+{
+  "name": "testbay — Online Hardware Tests",
+  "short_name": "testbay",
+  "description": "Test your keyboard, mouse, mic, speakers, webcam, screen and internet speed in your browser.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#d6dede",
+  "theme_color": "#0fd3c5"
+}

@@ -1,0 +1,284 @@
+/* Call check */
+.small {
+  font-size: 14px;
+  color: #b9b9b9;
+}
+
+.ready-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: var(--s4);
+  padding: var(--s4);
+  margin-bottom: var(--s3);
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  border-left: 8px solid #777;
+  border-radius: var(--radius);
+}
+
+.ready-bar.go {
+  border-left-color: var(--ok);
+  background: #e4f3ea;
+}
+
+.ready-bar.stop {
+  border-left-color: var(--bad);
+}
+
+.ready-bar h2 {
+  font-size: clamp(22px, 3vw, 36px);
+  margin-bottom: var(--s2);
+}
+
+.ready-bar .lead p {
+  margin-bottom: var(--s3);
+}
+
+.ready-bar ul {
+  list-style: none;
+  align-self: center;
+}
+
+.ready-bar li {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  column-gap: var(--s2);
+  padding: var(--s2) 0;
+  border-top: 1px solid #0e0e0e33;
+}
+
+.ready-bar li::before {
+  grid-row: span 2;
+  content: "\25CB" / "";
+  font-weight: 700;
+  color: #666;
+}
+
+.ready-bar li.ok::before {
+  content: "\2713" / "";
+  color: var(--ok);
+}
+
+.ready-bar li.warn::before {
+  content: "!" / "";
+  color: #9a4a00;
+}
+
+.ready-bar li.fail::before {
+  content: "\2715" / "";
+  color: var(--bad);
+}
+
+.ready-bar li span {
+  font-size: 14px;
+  color: #333;
+}
+
+.call {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s3);
+  background: var(--panel);
+  color: #fff;
+  border-radius: 8px;
+  padding: var(--s4);
+  margin-bottom: var(--s4);
+}
+
+.call .panel {
+  grid-column: span 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  align-items: flex-start;
+}
+
+.call .cam {
+  grid-row: span 2;
+}
+
+.call .panel > * {
+  max-width: 100%;
+}
+
+.call .meter,
+.call video {
+  width: 100%;
+  flex: none;
+}
+
+.call h2 {
+  font-size: 18px;
+}
+
+.flags {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  align-self: stretch;
+}
+
+.flags li {
+  padding: var(--s2) var(--s3);
+  background: #2a2a2a;
+  border-left: 4px solid var(--orange);
+  border-radius: var(--radius);
+  font-size: 14px;
+}
+
+.flags li.fail {
+  border-left-color: #ff8a80;
+}
+
+.flags strong {
+  display: block;
+  font-size: 15px;
+}
+
+.good {
+  color: #6fd6a3;
+}
+
+/* Buying used and history */
+.strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s3);
+  padding: var(--s3) var(--s4);
+  margin-bottom: var(--s5);
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  border-left: 8px solid var(--orange);
+  border-radius: var(--radius);
+}
+
+.strip p {
+  flex: 1 1 280px;
+}
+
+.strip strong {
+  font-weight: 500;
+}
+
+.hands {
+  list-style: none;
+  margin-top: var(--s2);
+}
+
+.hands li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s2) var(--s4);
+  padding: var(--s3) 0;
+  border-top: 1px solid #0e0e0e33;
+}
+
+.hands li > div:first-child {
+  max-width: 70ch;
+}
+
+.hands strong {
+  font-weight: 500;
+}
+
+.hands p,
+.how {
+  font-size: 15px;
+  color: #333;
+}
+
+.hands .seg {
+  flex: none;
+}
+
+.since {
+  padding: 0 var(--s4) var(--s3);
+  font-weight: 500;
+}
+
+.changed {
+  font-size: 15px;
+  font-weight: 500;
+  margin-top: var(--s1);
+}
+
+.past {
+  border-top: 1px solid var(--ink);
+  padding-bottom: var(--s3);
+}
+
+.past summary {
+  display: flex;
+  align-items: center;
+  min-height: var(--control);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.past ul {
+  list-style: none;
+  margin-bottom: var(--s3);
+}
+
+.past li {
+  display: grid;
+  grid-template-columns: 190px 120px minmax(0, 1fr);
+  gap: 0 var(--s3);
+  padding: var(--s2) 0;
+  border-top: 1px solid #0e0e0e33;
+  font-size: 15px;
+}
+
+@media (max-width: 760px) {
+  .ready-bar,
+  .call {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .call .cam {
+    grid-row: auto;
+  }
+}
+
+@media (max-width: 620px) {
+  .hands li {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .past li {
+    grid-template-columns: 1fr auto;
+  }
+  .past li span:last-child {
+    grid-column: 1 / -1;
+  }
+  .strip {
+    padding: var(--s3);
+  }
+  .strip .btn {
+    flex: 1 1 auto;
+  }
+}
+
+@media (max-width: 520px) {
+  .call {
+    padding: var(--s2);
+  }
+  .ready-bar {
+    padding: var(--s3);
+  }
+  .ready-bar .btn,
+  .call .btn {
+    white-space: normal;
+    text-align: center;
+    height: auto;
+    min-height: var(--control);
+    padding-block: var(--s2);
+  }
+  .call .panel > .btn,
+  .ready-bar .btn {
+    align-self: stretch;
+  }
+}

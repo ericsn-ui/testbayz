@@ -1,0 +1,22 @@
+/* Fonts: Michroma and Outfit, SIL Open Font License */
+
+@font-face {
+  font-family: 'Michroma';
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/michroma-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Outfit';
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/outfit-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Outfit';
+  font-weight: 500;
+  font-display: swap;
+  src: url('../fonts/outfit-500.woff2') format('woff2');
+}
