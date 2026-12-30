@@ -2,7 +2,7 @@
 
 export const CONTENT = {
   "home": {
-    "title": "Online Keyboard, Mic and Webcam Test | testbay",
+    "title": "Online Keyboard, Mic and Webcam Test | Testbayz",
     "description": "Test your keyboard, mouse, mic, speakers, webcam, screen and internet speed in your browser. Nothing to install and no account.",
     "faq": [
       [
@@ -15,7 +15,7 @@ export const CONTENT = {
       ],
       [
         "Which browser should I use?",
-        "testbay was built and tested in a Chromium browser, so Chrome or Edge is the safest choice. Other browsers may be missing features such as controller rumble."
+        "Testbayz was built and tested in a Chromium browser, so Chrome or Edge is the safest choice. Other browsers may be missing features such as controller rumble."
       ],
       [
         "Where are my results saved?",
@@ -68,7 +68,7 @@ export const CONTENT = {
   "tools": {
     "keyboard": {
       "slug": "keyboard-test",
-      "title": "Keyboard Test Online: Check Every Key | testbay",
+      "title": "Keyboard Test Online: Check Every Key | Testbayz",
       "description": "Press each key and watch it light up. Six layouts, Windows or Mac labels, and help finding dead or stuck keys.",
       "h1": "Keyboard test",
       "faq": [
@@ -88,13 +88,13 @@ export const CONTENT = {
     },
     "mouse": {
       "slug": "mouse-test",
-      "title": "Mouse Test: Buttons, Scroll and Double-Click | testbay",
+      "title": "Mouse Test: Buttons, Scroll and Double-Click | Testbayz",
       "description": "Check left, middle, right and side buttons, the scroll wheel and unwanted double-clicks in your browser.",
       "h1": "Mouse test",
       "faq": [
         [
           "How can I tell if my mouse double-clicks by itself?",
-          "Click slowly in the box. If one press counts twice within 50 ms, testbay warns you, and a second time points to a worn switch."
+          "Click slowly in the box. If one press counts twice within 50 ms, Testbayz warns you, and a second time points to a worn switch."
         ],
         [
           "Does it work with a trackpad?",
@@ -108,7 +108,7 @@ export const CONTENT = {
     },
     "mic": {
       "slug": "mic-test",
-      "title": "Mic Test Online: Check Your Microphone | testbay",
+      "title": "Mic Test Online: Check Your Microphone | Testbayz",
       "description": "See your microphone level, record five seconds and play it back. Audio stays on your device.",
       "h1": "Microphone test",
       "faq": [
@@ -128,13 +128,13 @@ export const CONTENT = {
     },
     "speaker": {
       "slug": "speaker-test",
-      "title": "Speaker Test: Left and Right Channels | testbay",
+      "title": "Speaker Test: Left and Right Channels | Testbayz",
       "description": "Check speakers and headphones for a silent side, swapped sides or mono sound with a quick left and right test.",
       "h1": "Speaker test",
       "faq": [
         [
           "How do I check left and right?",
-          "Start the left and right check. Two tones play in a random order, you say where you heard each, and testbay tells you if a side is silent or swapped."
+          "Start the left and right check. Two tones play in a random order, you say where you heard each, and Testbayz tells you if a side is silent or swapped."
         ],
         [
           "Why do both sides play the same sound?",
@@ -148,7 +148,7 @@ export const CONTENT = {
     },
     "webcam": {
       "slug": "webcam-test",
-      "title": "Webcam Test: Preview Your Camera Online | testbay",
+      "title": "Webcam Test: Preview Your Camera Online | Testbayz",
       "description": "Preview your camera, check resolution and frame rate, and save a snapshot. Video stays on your device.",
       "h1": "Webcam test",
       "faq": [
@@ -168,7 +168,7 @@ export const CONTENT = {
     },
     "pixel": {
       "slug": "dead-pixel-test",
-      "title": "Dead Pixel Test: Check Your Screen | testbay",
+      "title": "Dead Pixel Test: Check Your Screen | Testbayz",
       "description": "Find dead or stuck pixels, backlight glow, banding and uneven patches with full-screen tests. Mark each fault you find.",
       "h1": "Dead pixel test",
       "faq": [
@@ -192,13 +192,13 @@ export const CONTENT = {
     },
     "touch": {
       "slug": "touchscreen-test",
-      "title": "Touchscreen Test: Find Unresponsive Spots | testbay",
+      "title": "Touchscreen Test: Find Unresponsive Spots | Testbayz",
       "description": "Test your whole touchscreen, edge to edge, for areas that ignore touch, and check how many fingers register.",
       "h1": "Touchscreen test",
       "faq": [
         [
           "How do I test my touchscreen?",
-          "Start the full-screen test and drag your finger slowly over every square. Squares turn cyan as they register, and testbay shows any it missed."
+          "Start the full-screen test and drag your finger slowly over every square. Squares turn cyan as they register, and Testbayz shows any it missed."
         ],
         [
           "Why were some squares skipped?",
@@ -212,7 +212,7 @@ export const CONTENT = {
     },
     "gamepad": {
       "slug": "gamepad-test",
-      "title": "Gamepad Tester: Buttons, Sticks and Rumble | testbay",
+      "title": "Gamepad Tester: Buttons, Sticks and Rumble | Testbayz",
       "description": "Check your controller for stick drift in three seconds, then test every button and rumble in your browser.",
       "h1": "Gamepad test",
       "faq": [
@@ -226,13 +226,13 @@ export const CONTENT = {
         ],
         [
           "Why does my controller show numbers instead of button names?",
-          "Names appear when the browser recognizes the controller layout. Otherwise testbay numbers the buttons in the order the browser reports them."
+          "Names appear when the browser recognizes the controller layout. Otherwise Testbayz numbers the buttons in the order the browser reports them."
         ]
       ]
     },
     "tone": {
       "slug": "tone-generator",
-      "title": "Online Tone Generator: 20 Hz to 20 kHz | testbay",
+      "title": "Online Tone Generator: 20 Hz to 20 kHz | Testbayz",
       "description": "Play sine, square, triangle or sawtooth tones at any pitch from 20 Hz to 20 kHz.",
       "h1": "Online tone generator",
       "faq": [
@@ -252,7 +252,7 @@ export const CONTENT = {
     },
     "screen": {
       "slug": "screen-info",
-      "title": "Screen Resolution and Refresh Rate Checker | testbay",
+      "title": "Screen Resolution and Refresh Rate Checker | Testbayz",
       "description": "See your screen resolution, pixel ratio, window size, color depth and estimated refresh rate.",
       "h1": "Screen resolution and refresh rate",
       "faq": [
@@ -272,13 +272,13 @@ export const CONTENT = {
     },
     "speed": {
       "slug": "internet-speed-test",
-      "title": "Internet Speed and Ping Test | testbay",
+      "title": "Internet Speed and Ping Test | Testbayz",
       "description": "Measure download, upload, ping and jitter, and find out if your connection can handle HD group video calls.",
       "h1": "Internet speed test",
       "faq": [
         [
           "How is speed measured?",
-          "testbay times downloads and uploads of test data to Cloudflare’s speed test server. Ping is the time a very small request takes to go there and back."
+          "Testbayz times downloads and uploads of test data to Cloudflare’s speed test server. Ping is the time a very small request takes to go there and back."
         ],
         [
           "What is ping while busy?",
@@ -298,42 +298,47 @@ export const CONTENT = {
   "pages": {
     "used": {
       "slug": "used-device-check",
-      "title": "Used Phone and Laptop Check Before You Buy | testbay",
+      "title": "Used Phone and Laptop Check Before You Buy | Testbayz",
       "description": "Buying second-hand? Check a used phone, laptop, monitor or controller before you pay, then keep a report of every fault."
     },
     "faq": {
       "slug": "faq",
-      "title": "FAQ: Testing Your Devices Online | testbay",
-      "description": "Answers about privacy, browsers, saved results and each testbay device test."
+      "title": "FAQ: Testing Your Devices Online | Testbayz",
+      "description": "Answers about privacy, browsers, saved results and each Testbayz device test."
     },
     "about": {
       "slug": "about",
-      "title": "About testbay: Free Browser Hardware & Device Diagnostics",
-      "description": "Learn how testbay tests keyboards, microphones, webcams, speakers, screens, gamepads and internet speed directly in your browser with zero installs and local-only privacy."
+      "title": "About Testbayz: Free Browser Hardware & Device Diagnostics",
+      "description": "Learn how Testbayz tests keyboards, microphones, webcams, speakers, screens, gamepads and internet speed directly in your browser with zero installs and local-only privacy."
     },
     "privacy": {
       "slug": "privacy",
-      "title": "Privacy Policy: Local-Only Device Testing | testbay",
-      "description": "See exactly what stays on your device and what leaves it on testbay. Camera video, microphone audio and key presses never leave your browser."
+      "title": "Privacy Policy: Local-Only Device Testing | Testbayz",
+      "description": "See exactly what stays on your device and what leaves it on Testbayz. Camera video, microphone audio and key presses never leave your browser."
+    },
+    "support": {
+      "slug": "support",
+      "title": "Support, Share & Donate | Testbayz",
+      "description": "Support Testbayz: share free browser hardware tests with friends and teams, report bugs on GitHub, or sponsor ongoing development."
     },
     "run": {
       "slug": "guided-check",
-      "title": "Guided Device Check | testbay",
+      "title": "Guided Device Check | Testbayz",
       "description": "Step through your camera, mic, speakers and more before a call."
     },
     "report": {
       "slug": "report",
-      "title": "Your Device Check Report | testbay",
+      "title": "Your Device Check Report | Testbayz",
       "description": "Review and share your device test results."
     },
     "guides": {
       "slug": "guides",
-      "title": "Device Troubleshooting Guides: Fix Mic, Camera & Hardware Issues | testbay",
+      "title": "Device Troubleshooting Guides: Fix Mic, Camera & Hardware Issues | Testbayz",
       "description": "Step-by-step troubleshooting guides to fix silent microphones, black webcams, missing audio, stuck keyboard keys, double-clicking mice and choppy video calls."
     },
     "call": {
       "slug": "call-check",
-      "title": "Video Call Check: Camera, Mic, Speakers | testbay",
+      "title": "Video Call Check: Camera, Mic, Speakers | Testbayz",
       "description": "Check your camera, microphone and speakers on one screen before a video call. Nothing to install and nothing uploaded."
     }
   },
@@ -352,7 +357,7 @@ export const CONTENT = {
     ]
   ],
   "about": {
-    "h1": "About testbay",
+    "h1": "About Testbayz",
     "intro": "Fast, private hardware diagnostics that run straight in your browser. Check keyboards, microphones, webcams, speakers, displays, controllers and internet stability in seconds with nothing to install.",
     "pillars": [
       {
@@ -379,9 +384,9 @@ export const CONTENT = {
     "sections": [
       {
         "id": "what-it-does",
-        "h2": "What testbay checks",
+        "h2": "What Testbayz checks",
         "paragraphs": [
-          "testbay is a free online hardware diagnostic suite built for quick verification before important moments: joining a video call on Zoom, Google Meet or Microsoft Teams, inspecting a second-hand laptop or smartphone before paying, checking a newly delivered mechanical keyboard or mouse, or diagnosing gamepad stick drift.",
+          "Testbayz is a free online hardware diagnostic suite built for quick verification before important moments: joining a video call on Zoom, Google Meet or Microsoft Teams, inspecting a second-hand laptop or smartphone before paying, checking a newly delivered mechanical keyboard or mouse, or diagnosing gamepad stick drift.",
           "Every tool focuses on actionable pass-or-fail evidence rather than cluttered graphs. You can test individual components directly, launch the one-screen Video Call Check, or step through a Guided Check that compiles every result and note into a single printable or linkable report."
         ]
       },
@@ -389,7 +394,7 @@ export const CONTENT = {
         "id": "how-it-works",
         "h2": "How browser hardware diagnostics work",
         "paragraphs": [
-          "Modern web browsers expose direct, permission-gated access to local hardware. testbay uses the MediaDevices API for live camera previews and microphone input meters, the Web Audio API for stereo channel isolation and 20 Hz to 20 kHz tone generation, Pointer and Keyboard events for double-click and stuck-key detection, and the Gamepad API for real-time stick drift and rumble checks.",
+          "Modern web browsers expose direct, permission-gated access to local hardware. Testbayz uses the MediaDevices API for live camera previews and microphone input meters, the Web Audio API for stereo channel isolation and 20 Hz to 20 kHz tone generation, Pointer and Keyboard events for double-click and stuck-key detection, and the Gamepad API for real-time stick drift and rumble checks.",
           "Because every diagnostic executes client-side on your CPU and browser engine, readings respond with low latency and require zero cloud processing. The sole exception is the Internet Speed Test, which exchanges temporary measurement packets with Cloudflare’s global edge network to calculate download, upload, ping, jitter and loaded latency."
         ]
       },
@@ -407,8 +412,8 @@ export const CONTENT = {
         "id": "honest-limits",
         "h2": "Honest limits: what a browser cannot detect",
         "paragraphs": [
-          "A web browser sees only the inputs and outputs exposed by your operating system. Passing every test on testbay confirms that your OS and browser can communicate cleanly with your hardware, but it cannot inspect internal battery wear, liquid damage, overheating, BIOS locks or hardware-level Fn keys that never reach the browser.",
-          "testbay is a diagnostic reference, not a repair utility. When a test points to a consistent hardware fault across two devices or ports, check your warranty coverage or manufacturer support documentation."
+          "A web browser sees only the inputs and outputs exposed by your operating system. Passing every test on Testbayz confirms that your OS and browser can communicate cleanly with your hardware, but it cannot inspect internal battery wear, liquid damage, overheating, BIOS locks or hardware-level Fn keys that never reach the browser.",
+          "Testbayz is a diagnostic reference, not a repair utility. When a test points to a consistent hardware fault across two devices or ports, check your warranty coverage or manufacturer support documentation."
         ]
       }
     ],
@@ -422,19 +427,19 @@ export const CONTENT = {
     ],
     "faq": [
       [
-        "Is testbay completely free to use?",
+        "Is Testbayz completely free to use?",
         "Yes. All 11 hardware tests, troubleshooting guides, guided checklists and shareable diagnostic reports are free with no account, paywall or usage limits."
       ],
       [
-        "Does testbay work on Windows, Mac, Chromebook, iPhone and Android?",
-        "Yes. testbay runs on desktop and mobile browsers across Windows 11, macOS, Linux, ChromeOS, Android and iOS. Chromium browsers (Chrome and Edge) support the broadest set of hardware APIs, including controller vibration."
+        "Does Testbayz work on Windows, Mac, Chromebook, iPhone and Android?",
+        "Yes. Testbayz runs on desktop and mobile browsers across Windows 11, macOS, Linux, ChromeOS, Android and iOS. Chromium browsers (Chrome and Edge) support the broadest set of hardware APIs, including controller vibration."
       ],
       [
-        "Why does testbay not require a download or browser extension?",
+        "Why does Testbayz not require a download or browser extension?",
         "Modern browsers already include secure, permission-controlled APIs for audio, video, input devices, displays and gamepads. Running directly in the browser eliminates installer risk and works immediately on locked-down work laptops."
       ],
       [
-        "Can I trust testbay results for warranty or IT support tickets?",
+        "Can I trust Testbayz results for warranty or IT support tickets?",
         "Yes. Every test records concrete measurements such as resolution, frame rate, stick drift magnitude, double-click intervals or speed benchmarks. You can print the report to PDF or copy a self-contained report link to attach to a support ticket."
       ]
     ]
@@ -478,7 +483,7 @@ export const CONTENT = {
         "id": "stays-local",
         "h2": "What stays on your device",
         "paragraphs": [
-          "Camera previews, microphone waveforms, voice test recordings, keyboard key presses, mouse click timings, touchscreen traces and gamepad stick readings are handled entirely in local browser memory. None of this hardware data is transmitted to testbay servers.",
+          "Camera previews, microphone waveforms, voice test recordings, keyboard key presses, mouse click timings, touchscreen traces and gamepad stick readings are handled entirely in local browser memory. None of this hardware data is transmitted to Testbayz servers.",
           "When you save a webcam snapshot or download a microphone test clip, your browser creates the file locally from memory and writes it directly to your Downloads folder."
         ]
       },
@@ -486,7 +491,7 @@ export const CONTENT = {
         "id": "local-storage",
         "h2": "Local storage and offline cache",
         "paragraphs": [
-          "To keep your checklist progress across pages and let you compare the last ten runs of each test, testbay saves lightweight JSON entries in your browser’s localStorage (keys: testbay, testbay-meta, testbay-history, testbay-layout, testbay-run and testbay-draft).",
+          "To keep your checklist progress across pages and let you compare the last ten runs of each test, Testbayz saves lightweight JSON entries in your browser’s localStorage (keys: testbay, testbay-meta, testbay-history, testbay-layout, testbay-run and testbay-draft).",
           "A lightweight Service Worker also caches the static HTML, CSS, JavaScript and font files so hardware tests open reliably offline. Neither localStorage nor the offline cache is synced to any remote database, and you can erase your saved results at any time using the Clear local data button on this page or on the home page."
         ]
       },
@@ -503,7 +508,7 @@ export const CONTENT = {
         "id": "permissions",
         "h2": "Camera and microphone permissions",
         "bullets": [
-          "testbay never requests camera or microphone access on page load — permission prompts appear only when you explicitly click Start camera or Start microphone.",
+          "Testbayz never requests camera or microphone access on page load — permission prompts appear only when you explicitly click Start camera or Start microphone.",
           "Hardware streams shut down automatically as soon as you press Stop, switch pages or close the browser tab.",
           "You can revoke site permissions anytime via the lock or tune icon next to the browser address bar in Chrome, Edge, Safari or Firefox."
         ]
@@ -519,8 +524,8 @@ export const CONTENT = {
     ],
     "faq": [
       [
-        "Does testbay record or upload my webcam video or microphone audio?",
-        "No. Both the webcam preview and microphone tester run strictly inside your browser’s local memory using standard WebRTC MediaDevices APIs. Audio and video streams are never sent to testbay or any third party."
+        "Does Testbayz record or upload my webcam video or microphone audio?",
+        "No. Both the webcam preview and microphone tester run strictly inside your browser’s local memory using standard WebRTC MediaDevices APIs. Audio and video streams are never sent to Testbayz or any third party."
       ],
       [
         "Are my keyboard keystrokes logged or sent anywhere?",
@@ -532,7 +537,37 @@ export const CONTENT = {
       ],
       [
         "Why does the Internet Speed Test connect to Cloudflare?",
-        "Measuring real download, upload, ping and jitter requires exchanging test packets with a fast remote server. testbay connects to speed.cloudflare.com only when you explicitly start the speed test."
+        "Measuring real download, upload, ping and jitter requires exchanging test packets with a fast remote server. Testbayz connects to speed.cloudflare.com only when you explicitly start the speed test."
+      ]
+    ]
+  },
+  "support": {
+    "h1": "Support, share & donate",
+    "intro": "Testbayz is free, open source and runs with zero ads or tracking. Share it with someone before their next call, report a hardware bug, or sponsor ongoing development.",
+    "links": {
+      "sponsor": "https://github.com/sponsors/ericsn-ui",
+      "repo": "https://github.com/ericsn-ui/testbayz",
+      "issues": "https://github.com/ericsn-ui/testbayz/issues",
+      "site": "https://testbayz.app"
+    },
+    "funds": [
+      "Zero-ad, zero-tracker hosting and fast static delivery",
+      "New hardware tests, keyboard layouts and controller SVG maps",
+      "Cross-browser compatibility fixes across Chrome, Edge, Safari and Firefox",
+      "Open-source maintenance and troubleshooting guides"
+    ],
+    "faq": [
+      [
+        "How can I support Testbayz without donating?",
+        "Share Testbayz with teammates, IT helpdesks or friends buying a second-hand laptop or phone, or star the repository on GitHub."
+      ],
+      [
+        "Where do GitHub Sponsors donations go?",
+        "Sponsorships directly support domain and hosting costs, hardware test maintenance, and building new browser diagnostics while keeping Testbayz 100% free with no ads or paywalls."
+      ],
+      [
+        "How do I report a bug or request a new device test?",
+        "Open an issue on the Testbayz GitHub repository with your browser, operating system and which test or hardware layout needs attention."
       ]
     ]
   },
@@ -540,7 +575,7 @@ export const CONTENT = {
     "g-mic": {
       "slug": "guides/mic-not-working-on-calls",
       "label": "Mic not working",
-      "title": "Why Is My Mic Not Working on Calls? 6 Checks | testbay",
+      "title": "Why Is My Mic Not Working on Calls? 6 Checks | Testbayz",
       "description": "Fix a silent mic on Zoom, Meet or Teams: mute switches, browser permission, Windows and Mac settings, and the selected input.",
       "h1": "Why is my mic not working on calls?",
       "intro": "Usually the mic is muted, blocked by a permission, or the call app is listening to a different input. Test it outside the call first, so you know whether to fix the device or the app.",
@@ -616,7 +651,7 @@ export const CONTENT = {
     "g-camera": {
       "slug": "guides/camera-not-working-on-calls",
       "label": "Camera not working",
-      "title": "Camera Not Working on Video Calls? What to Check | testbay",
+      "title": "Camera Not Working on Video Calls? What to Check | Testbayz",
       "description": "Black or missing webcam on a call? Check the lens cover, other apps, browser permission and Windows or Mac camera settings.",
       "h1": "Why is my camera not working on calls?",
       "intro": "A black or missing picture is most often a closed cover, a blocked permission, another app holding the camera, or the wrong camera selected.",
@@ -683,7 +718,7 @@ export const CONTENT = {
     "g-sound": {
       "slug": "guides/no-sound-from-speakers-or-headphones",
       "label": "No sound",
-      "title": "No Sound From Speakers or Headphones? Try This | testbay",
+      "title": "No Sound From Speakers or Headphones? Try This | Testbayz",
       "description": "Get sound back: check the output device, volume and mute, left and right channels, and audio enhancements.",
       "h1": "Why is there no sound from my speakers or headphones?",
       "intro": "Start with the output device. Computers often send sound to a monitor, a dock or a Bluetooth device you are not listening to.",
@@ -736,7 +771,7 @@ export const CONTENT = {
     "g-keys": {
       "slug": "guides/keyboard-keys-not-working",
       "label": "Keys not working",
-      "title": "Keyboard Keys Not Working or Stuck? How to Check | testbay",
+      "title": "Keyboard Keys Not Working or Stuck? How to Check | Testbayz",
       "description": "Find out whether a dead or stuck key is the keyboard, a setting or the connection, then fix what you can.",
       "h1": "Why are some of my keyboard keys not working?",
       "intro": "First find out which keys fail. Then rule out settings and the connection before blaming the keyboard.",
@@ -788,7 +823,7 @@ export const CONTENT = {
     "g-mouse": {
       "slug": "guides/mouse-double-clicking",
       "label": "Mouse double-clicks",
-      "title": "Mouse Double-Clicking on Its Own? How to Test It | testbay",
+      "title": "Mouse Double-Clicking on Its Own? How to Test It | Testbayz",
       "description": "Test whether your mouse sends two clicks for one press, check Windows settings, and tell when the switch is worn.",
       "h1": "Why is my mouse double-clicking?",
       "intro": "If one press sometimes counts twice, the switch under the button may be worn. Test it before you replace anything.",
@@ -833,7 +868,7 @@ export const CONTENT = {
     "g-choppy": {
       "slug": "guides/choppy-video-calls",
       "label": "Choppy calls",
-      "title": "Why Are My Video Calls Choppy? Check Your Speed | testbay",
+      "title": "Why Are My Video Calls Choppy? Check Your Speed | Testbayz",
       "description": "Test download, upload, ping and jitter, compare with Zoom’s estimates, and reduce freezing on video calls.",
       "h1": "Why are my video calls choppy or freezing?",
       "intro": "Calls need upload speed as well as download, and a steady connection. A fast plan can still freeze if Wi-Fi is weak or something else is using the line.",
@@ -893,6 +928,7 @@ export const CONTENT = {
     "faq": "faq",
     "about": "about",
     "privacy": "privacy",
+    "support": "support",
     "run": "guided-check",
     "report": "report",
     "guides": "guides",

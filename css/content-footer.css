@@ -675,6 +675,154 @@
   border-color: #0fd3c588;
 }
 
+/* Support, Share & Donate section and page */
+.support-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s4);
+  padding: var(--s5) var(--s4);
+  margin-bottom: var(--s6);
+  background: var(--panel);
+  color: #fff;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius);
+}
+
+.support-strip-copy {
+  flex: 1 1 320px;
+}
+
+.support-strip-copy h2 {
+  font-size: 22px;
+  color: var(--orange);
+  margin-bottom: var(--s1);
+}
+
+.support-strip-copy p {
+  max-width: 56ch;
+  color: #d6dede;
+  font-size: 15px;
+}
+
+.support-strip-copy .msg {
+  margin-top: var(--s2);
+  color: var(--orange);
+  font-size: 14px;
+}
+
+.support-strip-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  align-items: center;
+}
+
+.support-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s3);
+  padding-bottom: var(--s6);
+}
+
+.support-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  padding: var(--s4);
+  background: var(--paper);
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius);
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.support-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(14, 14, 14, 0.16);
+}
+
+.support-card:hover .pillar-icon-box {
+  background: var(--orange);
+  color: var(--ink);
+  border-color: var(--orange);
+  transform: scale(1.06);
+}
+
+.support-card-accent {
+  background: var(--panel);
+  color: #fff;
+}
+
+.support-card-accent .pillar-icon-box {
+  background: var(--orange);
+  color: var(--ink);
+  border-color: var(--orange);
+}
+
+.support-card-accent p,
+.support-card-accent .info-list {
+  color: #d6dede;
+}
+
+.support-card-head {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+}
+
+.support-card h2 {
+  font-size: 18px;
+}
+
+.support-card > p {
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.support-card .row {
+  margin-top: auto;
+}
+
+.support-card .msg {
+  color: var(--ok);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.share-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1);
+  list-style: none;
+}
+
+.share-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 var(--s2);
+  border: 1px solid #0e0e0e66;
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.share-links a:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--orange);
+}
+
+@media (max-width: 1020px) {
+  .support-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 900px) {
   .pillar-grid {
     grid-template-columns: 1fr;

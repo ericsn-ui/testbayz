@@ -1,6 +1,6 @@
 {
-  "name": "testbay — Online Hardware Tests",
-  "short_name": "testbay",
+  "name": "Testbayz — Online Hardware Tests",
+  "short_name": "Testbayz",
   "description": "Test your keyboard, mouse, mic, speakers, webcam, screen and internet speed in your browser.",
   "start_url": "./",
   "display": "standalone",

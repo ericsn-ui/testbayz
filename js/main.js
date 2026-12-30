@@ -4,7 +4,7 @@ import { initFooter } from './footer.js';
 import { callPage } from './pages/call-check.js';
 import { report, runSetup, sharedPage } from './pages/guided-report.js';
 import { home } from './pages/home.js';
-import { aboutPage, faqPage, guidePage, guidesPage, privacyPage, renderContent } from './pages/info-pages.js';
+import { aboutPage, faqPage, guidePage, guidesPage, privacyPage, renderContent, supportPage } from './pages/info-pages.js';
 import { testPage } from './pages/tool-page.js';
 import { usedPage } from './pages/used-check.js';
 import { $, SITE, leave, setEditingHome } from './state.js';
@@ -67,6 +67,7 @@ function route() {
     faq: () => faqPage(app),
     about: () => aboutPage(app),
     privacy: () => privacyPage(app),
+    support: () => supportPage(app),
     guides: () => guidesPage(app)
   };
   Object.keys(CONTENT.guides).forEach(k => (views[k] = () => guidePage(app, k)));

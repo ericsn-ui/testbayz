@@ -269,7 +269,7 @@ export function mountWebcam(stage) {
     }
     const a = document.createElement('a');
     a.href = c.toDataURL('image/png');
-    a.download = viewMode === 'compare' ? 'testbay-webcam-compare.png' : 'testbay-snapshot.png';
+    a.download = viewMode === 'compare' ? 'testbayz-webcam-compare.png' : 'testbayz-snapshot.png';
     a.click();
   };
 }

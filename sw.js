@@ -1,5 +1,5 @@
-/* Service Worker: caches the TestBay app shell for offline use */
-const CACHE = 'testbay-v18';
+/* Service Worker: caches the Testbayz app shell for offline use */
+const CACHE = 'testbayz-v19';
 const ASSETS = [
   './',
   './index.html',

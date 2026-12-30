@@ -128,7 +128,7 @@ export function summary() {
 
 export const asText = s =>
   [
-    `testbay report: ${s.title}`,
+    `Testbayz report: ${s.title}`,
     `${s.item ? s.item + ', ' : ''}${s.stamp} (${s.checked} of ${s.total} checked)`,
     s.device,
     '',
@@ -187,7 +187,7 @@ export async function asImage(s) {
   g.fillRect(0, 0, W, c.height);
   g.fillStyle = '#0e0e0e';
   g.font = '400 28px Michroma';
-  g.fillText('testbay', M, 92);
+  g.fillText('Testbayz', M, 92);
   g.fillRect(M, 124, W - M * 2, 1);
   g.font = '400 52px Michroma';
   titles.forEach((l, i) => g.fillText(l, M, 220 + i * 66));
@@ -283,7 +283,7 @@ export function sharedPage(app, data) {
   const bad = s.rows.filter(r => r.status === 'fail').length;
   const open = s.rows.filter(r => !r.status).length;
   app.innerHTML = `<div class="testhead"><div><h1>${s.item ? buyVerdict(s.rows)[1] : bad ? `${bad} ${bad > 1 ? 'items need' : 'item needs'} attention` : open ? 'Check not finished' : 'All clear'}</h1>
-   ${s.item ? `<p><strong>${esc(s.item)}</strong></p>` : ''}<p>A report someone shared with you${s.stamp ? `, dated ${esc(s.stamp)}` : ''}. testbay can’t verify it.</p><p>${esc(s.device)}</p></div></div>
+   ${s.item ? `<p><strong>${esc(s.item)}</strong></p>` : ''}<p>A report someone shared with you${s.stamp ? `, dated ${esc(s.stamp)}` : ''}. Testbayz can’t verify it.</p><p>${esc(s.device)}</p></div></div>
    <ul class="results">${s.rows
      .map(
        r =>
@@ -315,7 +315,7 @@ export async function asCard(s, story) {
   const top = story ? 310 : 92; /* stories: keep clear of the app's profile header */
   g.fillStyle = '#fff';
   g.font = `400 ${story ? 44 : 34}px Michroma`;
-  g.fillText('testbay', M, top);
+  g.fillText('Testbayz', M, top);
   const passed = id => s.rows.some(r => r.id === id && r.status === 'pass');
   const bad = s.rows.some(r => r.status === 'fail');
   const title = !s.kind && !bad && ['mic', 'speaker', 'webcam'].every(passed) ? 'Ready for my call' : s.title;
@@ -412,7 +412,7 @@ function shareTools(msg) {
   let blob;
   let shownUrl;
   let turn = 0;
-  const name = () => `testbay-${format === 'story' ? 'story-9x16' : 'post-1x1'}.png`;
+  const name = () => `testbayz-${format === 'story' ? 'story-9x16' : 'post-1x1'}.png`;
   async function draw() {
     const n = ++turn;
     const b = await asCard(summary(), format === 'story');
@@ -447,7 +447,7 @@ function shareTools(msg) {
   };
   $('#cardshare').onclick = async () => {
     try {
-      await navigator.share({ files: [new File([blob], name(), { type: 'image/png' })], title: 'testbay result' });
+      await navigator.share({ files: [new File([blob], name(), { type: 'image/png' })], title: 'Testbayz result' });
     } catch (e) {
       if (e.name !== 'AbortError') say(msg, 'Sharing didn’t work here. Download the card instead.', true);
     }
@@ -542,17 +542,17 @@ export function report(app) {
     const blobUrl = URL.createObjectURL(await asImage(summary()));
     const a = document.createElement('a');
     a.href = blobUrl;
-    a.download = 'testbay-report.png';
+    a.download = 'testbayz-report.png';
     a.click();
     setTimeout(() => URL.revokeObjectURL(blobUrl), 2000);
     say(msg, 'Image downloaded.');
   };
-  const file = blob => new File([blob], 'testbay-report.png', { type: 'image/png' });
+  const file = blob => new File([blob], 'testbayz-report.png', { type: 'image/png' });
   if (navigator.canShare?.({ files: [file(new Blob())] })) {
     $('#send').hidden = false;
     $('#send').onclick = async () => {
       try {
-        await navigator.share({ files: [file(await asImage(summary()))], title: 'testbay report' });
+        await navigator.share({ files: [file(await asImage(summary()))], title: 'Testbayz report' });
       } catch (e) {
         if (e.name !== 'AbortError') say(msg, 'Sharing didn’t work here. Download the image instead.', true);
       }

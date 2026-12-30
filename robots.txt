@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://testbay.app/sitemap.xml
+Sitemap: https://testbayz.app/sitemap.xml

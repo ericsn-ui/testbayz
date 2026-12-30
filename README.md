@@ -1,8 +1,8 @@
-# testbay
+# Testbayz
 
 Browser-based hardware diagnostics for keyboards, mice, microphones, speakers, webcams, displays, touchscreens, game controllers, and internet connections — built with vanilla HTML, CSS, and ES modules with zero installs, zero accounts, and local-only privacy.
 
-![testbay banner](./og-image.png)
+![Testbayz banner](./og-image.png)
 
 ## Features
 
@@ -26,7 +26,7 @@ Browser-based hardware diagnostics for keyboards, mice, microphones, speakers, w
 - **Shareable Reports (`/report/`)** — Review verdicts and notes, print to PDF, export square/story summary PNG cards, or copy a client-side `#r=...` report link.
 
 ### Multi-Page Architecture, SEO & Offline Support
-- **26 static HTML pages** generated cleanly across tests, workflows, troubleshooting guides (`/guides/`), FAQ (`/faq/`), About (`/about/`), and Privacy (`/privacy/`).
+- **27 static HTML pages** generated cleanly across tests, workflows, troubleshooting guides (`/guides/`), FAQ (`/faq/`), About (`/about/`), Privacy (`/privacy/`), and Support (`/support/`).
 - **Complete SEO metadata** on every page: canonical URLs, Open Graph and Twitter Cards, pre-rendered semantic fallback HTML, JSON-LD structured data (`WebSite`, `WebApplication`, `AboutPage`, `CollectionPage`, `ItemList`, `HowTo`, `FAQPage`, `BreadcrumbList`), `sitemap.xml`, and `robots.txt`.
 - **Offline-capable PWA** via `sw.js` and `manifest.webmanifest` (all tests work offline after first visit except the internet speed test).
 - **Oscilloscope Cyan theme** — `#0FD3C5` accent and `#0D2B2F` deep teal core over `#D6DEDE` fog and `#1E1E1E` instrument stages, paired with self-hosted `Michroma` and `Outfit` fonts (SIL Open Font License).
@@ -34,26 +34,26 @@ Browser-based hardware diagnostics for keyboards, mice, microphones, speakers, w
 ## Project Structure
 
 ```text
-TestBay/
+testbayz/
 ├── index.html                  # Home page
 ├── css/                        # Modular stylesheets (base, layout, home, tests, keyboard, report, call-used, content-footer, fonts)
 ├── js/
 │   ├── main.js                 # Entry point, router, Service Worker registration
-│   ├── content.js              # Copy, SEO metadata, FAQs, guides, slugs
+│   ├── content.js              # Copy, SEO metadata, FAQs, guides, support links, slugs
 │   ├── tools.js                # Tool registry, presets, buying-used checks
 │   ├── state.js                # Local storage state and lifecycle helpers
-│   ├── footer.js               # Interactive dotted TESTBAY canvas wordmark
-│   ├── pages/                  # Home, tool wrapper, guided/report, call, used, info pages
+│   ├── footer.js               # Interactive dotted TESTBAYZ canvas wordmark
+│   ├── pages/                  # Home, tool wrapper, guided/report, call, used, info & support pages
 │   └── tests/                  # All 11 test modules + keyboard-sounds.js + gamepad-svg.js
 ├── fonts/                      # Self-hosted Michroma & Outfit WOFF2 fonts
 ├── sounds/                     # 5 mechanical/typewriter audio sample packs
 ├── scripts/
-│   └── build-pages.mjs         # Generates all 26 SEO HTML pages, sitemap.xml, and robots.txt
-├── <route>/index.html          # Pre-built static pages for every test, workflow, and guide
+│   └── build-pages.mjs         # Generates all 27 SEO HTML pages, sitemap.xml, and robots.txt
+├── <route>/index.html          # Pre-built static pages for every test, workflow, guide & support page
 ├── manifest.webmanifest        # PWA manifest
 ├── sw.js                       # Offline Service Worker
 ├── og-image.svg / og-image.png # Social preview artwork (1200×630)
-├── sitemap.xml                 # XML sitemap (25 indexable URLs)
+├── sitemap.xml                 # XML sitemap (26 indexable URLs)
 └── robots.txt                  # Crawler directives
 ```
 
@@ -69,7 +69,7 @@ Then open [http://127.0.0.1:8123/](http://127.0.0.1:8123/).
 
 ## Rebuild Static Pages & SEO for Your Domain
 
-Canonical URLs, Open Graph tags, `sitemap.xml`, and `robots.txt` default to `https://testbay.app`. To regenerate all 26 pages for your own domain (requires Node.js 18+):
+Canonical URLs, Open Graph tags, `sitemap.xml`, and `robots.txt` default to `https://testbayz.app`. To regenerate all 27 pages for your own domain (requires Node.js 18+):
 
 ```bash
 SITE_URL=https://yourdomain.com node scripts/build-pages.mjs
@@ -78,3 +78,11 @@ SITE_URL=https://yourdomain.com node scripts/build-pages.mjs
 ## Privacy
 
 Camera previews, microphone recordings, keyboard presses, mouse clicks, touch inputs, and controller readings stay strictly in local browser memory. Verdicts, notes, and layout preferences are stored only in `localStorage` and can be wiped in one click from `/privacy/`, `/`, or `/report/`. Outbound network traffic occurs only when you start the Internet Speed Test (`speed.cloudflare.com`).
+
+## Support, Share & Donate
+
+Testbayz is completely free, open source, and built without ads, paywalls, or tracking scripts.
+
+- **Donate / Sponsor:** [Sponsor on GitHub](https://github.com/sponsors/ericsn-ui) to support zero-ad hosting, new hardware diagnostics, and cross-browser maintenance.
+- **Share Testbayz:** Send [https://github.com/ericsn-ui/testbayz](https://github.com/ericsn-ui/testbayz) (or use the one-click **Share** & **Copy link** buttons on `/support/` and the home page) to teammates before calls or friends inspecting used hardware.
+- **Need help or found a bug?** Check `/guides/` or open an issue at [github.com/ericsn-ui/testbayz/issues](https://github.com/ericsn-ui/testbayz/issues).

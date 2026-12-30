@@ -1,13 +1,13 @@
-/* Generates all 26 separate SEO-ready HTML pages, sitemap.xml, and robots.txt for TestBay.
-   Usage: SITE_URL=https://testbay.app node scripts/build-pages.mjs */
+/* Generates all 27 separate SEO-ready HTML pages, sitemap.xml, and robots.txt for Testbayz.
+   Usage: SITE_URL=https://testbayz.app node scripts/build-pages.mjs */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CONTENT } from '../js/content.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SITE_URL = (process.env.SITE_URL || 'https://testbay.app').replace(/\/+$/, '');
-const TODAY = '2026-12-29';
+const SITE_URL = (process.env.SITE_URL || 'https://testbayz.app').replace(/\/+$/, '');
+const TODAY = '2026-12-30';
 
 const esc = s =>
   String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -56,14 +56,14 @@ function buildSchemas(id, slug, title, description) {
     schemas.push({
       '@context': 'https://schema.org',
       '@type': 'WebSite',
-      name: 'testbay',
+      name: 'Testbayz',
       url: `${SITE_URL}/`,
       description
     });
     schemas.push({
       '@context': 'https://schema.org',
       '@type': 'WebApplication',
-      name: 'testbay',
+      name: 'Testbayz',
       url: `${SITE_URL}/`,
       description,
       applicationCategory: 'UtilitiesApplication',
@@ -80,7 +80,7 @@ function buildSchemas(id, slug, title, description) {
     schemas.push({
       '@context': 'https://schema.org',
       '@type': 'WebApplication',
-      name: `${t.h1} — testbay`,
+      name: `${t.h1} — Testbayz`,
       url: canonical,
       description: t.description,
       applicationCategory: 'UtilitiesApplication',
@@ -170,7 +170,7 @@ function buildSchemas(id, slug, title, description) {
       url: canonical,
       mainEntity: {
         '@type': 'WebApplication',
-        name: 'testbay',
+        name: 'Testbayz',
         url: `${SITE_URL}/`,
         applicationCategory: 'UtilitiesApplication',
         operatingSystem: 'Any',
@@ -192,6 +192,19 @@ function buildSchemas(id, slug, title, description) {
     });
     schemas.push(breadcrumbs([['Home', `${SITE_URL}/`], ['Privacy', canonical]]));
     if (CONTENT.privacy?.faq?.length) schemas.push(faqSchema(CONTENT.privacy.faq));
+    return schemas;
+  }
+
+  if (id === 'support') {
+    schemas.push({
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: title,
+      description,
+      url: canonical
+    });
+    schemas.push(breadcrumbs([['Home', `${SITE_URL}/`], ['Support', canonical]]));
+    if (CONTENT.support?.faq?.length) schemas.push(faqSchema(CONTENT.support.faq));
     return schemas;
   }
 
@@ -244,7 +257,7 @@ function staticFallback(id, title, description, root) {
       )
       .join('');
     const faq = a.faq.map(([q, ans]) => `<details><summary>${esc(q)}</summary><p>${esc(ans)}</p></details>`).join('');
-    return `<h1>${esc(a.h1)}</h1><p>${esc(a.intro)}</p><article>${secs}</article><section class="section"><h2>Questions about testbay</h2><div class="faq">${faq}</div></section>`;
+    return `<h1>${esc(a.h1)}</h1><p>${esc(a.intro)}</p><article>${secs}</article><section class="section"><h2>Questions about Testbayz</h2><div class="faq">${faq}</div></section>`;
   }
   if (id === 'privacy') {
     const p = CONTENT.privacy;
@@ -265,7 +278,12 @@ function staticFallback(id, title, description, root) {
     const faq = p.faq.map(([q, ans]) => `<details><summary>${esc(q)}</summary><p>${esc(ans)}</p></details>`).join('');
     return `<h1>${esc(p.h1)}</h1><p>${esc(p.intro)}</p><table><tbody>${rows}</tbody></table><article>${secs}</article><section class="section"><h2>Privacy questions</h2><div class="faq">${faq}</div></section>`;
   }
-  return `<h1>${esc(title.replace(/\s*\|\s*testbay$/i, ''))}</h1><p>${esc(description)}</p><noscript><p>Turn on JavaScript for interactive checks.</p></noscript>`;
+  if (id === 'support') {
+    const s = CONTENT.support;
+    const faq = s.faq.map(([q, ans]) => `<details><summary>${esc(q)}</summary><p>${esc(ans)}</p></details>`).join('');
+    return `<h1>${esc(s.h1)}</h1><p>${esc(s.intro)}</p><p><a href="${esc(s.links.sponsor)}">Sponsor Testbayz on GitHub</a> · <a href="${esc(s.links.issues)}">Report a bug</a></p><section class="section"><h2>Support &amp; donation FAQ</h2><div class="faq">${faq}</div></section>`;
+  }
+  return `<h1>${esc(title.replace(/\s*\|\s*Testbayz$/i, ''))}</h1><p>${esc(description)}</p><noscript><p>Turn on JavaScript for interactive checks.</p></noscript>`;
 }
 
 function renderHtml({ id, slug, root, title, description, robots = 'index, follow' }) {
@@ -301,14 +319,14 @@ function renderHtml({ id, slug, root, title, description, robots = 'index, follo
   <link rel="manifest" href="${root}manifest.webmanifest">
   <!-- Open Graph -->
   <meta property="og:type" content="${ogType}">
-  <meta property="og:site_name" content="testbay">
+  <meta property="og:site_name" content="Testbayz">
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:url" content="${esc(canonical)}">
   <meta property="og:image" content="${esc(ogImage)}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="testbay — Browser Hardware Diagnostics">
+  <meta property="og:image:alt" content="Testbayz — Browser Hardware Diagnostics">
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${esc(title)}">
@@ -329,13 +347,14 @@ function renderHtml({ id, slug, root, title, description, robots = 'index, follo
         <path d="M2 2h26v18l-8 8H2z" fill="#0e0e0e"/>
         <path d="M8 15l5 5 9-10" fill="none" stroke="#0fd3c5" stroke-width="3"/>
       </svg>
-      testbay
+      Testbayz
     </a>
     <nav aria-label="Main">
       <a class="navlink wide" href="${link('call')}"${id === 'call' ? ' aria-current="page"' : ''}>Call check</a>
       <a class="navlink" href="${link('report')}"${id === 'report' ? ' aria-current="page"' : ''}>Report</a>
       <a class="navlink wide" href="${link('guides')}"${id === 'guides' || CONTENT.guides[id] ? ' aria-current="page"' : ''}>Guides</a>
       <a class="navlink wide" href="${link('faq')}"${id === 'faq' ? ' aria-current="page"' : ''}>FAQ</a>
+      <a class="navlink wide" href="${link('support')}"${id === 'support' ? ' aria-current="page"' : ''}>Support</a>
       <a class="btn dot" id="jump" href="${jumpHref}">All tests</a>
     </nav>
   </header>
@@ -408,6 +427,8 @@ function renderHtml({ id, slug, root, title, description, robots = 'index, follo
         <ul>
           <li><a href="${link('about')}">About</a></li>
           <li><a href="${link('privacy')}">Privacy</a></li>
+          <li><a href="${link('support')}">Support &amp; share</a></li>
+          <li><a href="${esc(CONTENT.support.links.sponsor)}" rel="noopener" target="_blank">Donate</a></li>
         </ul>
       </div>
     </nav>
@@ -433,13 +454,13 @@ function renderHtml({ id, slug, root, title, description, robots = 'index, follo
           </linearGradient>
         </defs>
         <text x="0" y="114" font-size="150" textLength="1000" lengthAdjust="spacingAndGlyphs" fill="url(#wg)">
-          <tspan data-k="t">T</tspan><tspan data-k="e">E</tspan><tspan data-k="s">S</tspan><tspan data-k="t">T</tspan><tspan data-k="b">B</tspan><tspan data-k="a">A</tspan><tspan data-k="y">Y</tspan>
+          <tspan data-k="t">T</tspan><tspan data-k="e">E</tspan><tspan data-k="s">S</tspan><tspan data-k="t">T</tspan><tspan data-k="b">B</tspan><tspan data-k="a">A</tspan><tspan data-k="y">Y</tspan><tspan data-k="z">Z</tspan>
         </text>
       </svg>
     </div>
 
     <p class="base">
-      <span>© 2026 testbay</span>
+      <span>© 2026 Testbayz</span>
       <span>Hover the name, or type its letters</span>
     </p>
   </footer>

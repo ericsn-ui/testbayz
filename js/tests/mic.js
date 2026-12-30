@@ -92,7 +92,7 @@ export function mountMic(stage) {
         <button class="btn" type="button" id="stop-rec" hidden>Stop now</button>
         <span class="rec-timer" id="rec-timer" role="status" hidden></span>
         <audio id="play" controls hidden></audio>
-        <a class="btn line" id="dl-rec" download="testbay-mic.webm" hidden>Save audio</a>
+        <a class="btn line" id="dl-rec" download="testbayz-mic.webm" hidden>Save audio</a>
       </div>`
     );
 
@@ -319,7 +319,7 @@ export function mountMic(stage) {
       a.hidden = false;
       const dl = $('#dl-rec');
       dl.href = blobUrl;
-      dl.download = `testbay-mic.${recorder.mimeType.includes('mp4') ? 'm4a' : 'webm'}`;
+      dl.download = `testbayz-mic.${recorder.mimeType.includes('mp4') ? 'm4a' : 'webm'}`;
       dl.hidden = false;
       $('#rec').disabled = false;
       $('#stop-rec').hidden = true;

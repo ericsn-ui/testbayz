@@ -45,7 +45,13 @@ export const INFO_ICONS = {
   hash:
     '<path d="M12 5L9 27M23 5l-3 22M5 12h22M4 20h22"/><circle class="ic-dot" cx="16" cy="16" r="2"/>',
   wipe:
-    '<path d="M5 9h22M12 9V6h8v3"/><path d="M8 9l1.5 18h13L24 9"/><path class="ic-wave" d="M13 14v8M19 14v8"/>'
+    '<path d="M5 9h22M12 9V6h8v3"/><path d="M8 9l1.5 18h13L24 9"/><path class="ic-wave" d="M13 14v8M19 14v8"/>',
+  share:
+    '<circle cx="23" cy="8" r="3.5"/><circle cx="9" cy="16" r="3.5"/><circle cx="23" cy="24" r="3.5"/><path class="ic-wave" d="M12.2 14.2l7.6-4.4M12.2 17.8l7.6 4.4"/>',
+  heart:
+    '<path d="M16 26.5l-9.2-8.7a5.8 5.8 0 0 1 8.2-8.2L16 10.6l1-1a5.8 5.8 0 0 1 8.2 8.2z"/><circle class="ic-dot" cx="16" cy="16.5" r="2"/>',
+  help:
+    '<circle cx="16" cy="16" r="12"/><path class="ic-wave" d="M12.5 12.2a3.7 3.7 0 0 1 7.2 1.2c0 2.4-3.7 3-3.7 5.1"/><circle class="ic-dot" cx="16" cy="22.8" r="1.4"/>'
 };
 
 const ARROW_SVG =
@@ -230,7 +236,7 @@ export function privacyPage(app) {
         <p class="aside-note">All entries live in this browser’s localStorage only.</p>
         <div class="aside-actions">
           <button class="btn dot" id="priv-wipe" type="button">Clear my local data</button>
-          <a class="btn line" href="${url('about')}">About testbay</a>
+          <a class="btn line" href="${url('about')}">About Testbayz</a>
         </div>
         <p class="msg" id="priv-msg" role="status"></p>
       </aside>
@@ -252,6 +258,121 @@ export function privacyPage(app) {
   }
 }
 
+function getShareUrl() {
+  if (location.protocol.startsWith('http') && !/^(127\.0\.0\.1|localhost)$/.test(location.hostname)) {
+    return location.origin + '/';
+  }
+  return CONTENT.support.links.repo;
+}
+
+function wireShareControls(scope) {
+  const shareUrl = getShareUrl();
+  const shareText = 'Testbayz — free browser hardware diagnostics for keyboard, mic, webcam, speakers, screen, gamepad & internet speed.';
+  const msg = $('#share-msg', scope);
+  const copyBtn = $('#btn-copy-site', scope);
+  const nativeBtn = $('#btn-native-share', scope);
+
+  if (nativeBtn) {
+    if (!navigator.share) nativeBtn.hidden = true;
+    else {
+      nativeBtn.onclick = async () => {
+        try {
+          await navigator.share({ title: 'Testbayz — Online Hardware Tests', text: shareText, url: shareUrl });
+          if (msg) msg.textContent = 'Shared.';
+        } catch (err) {
+          if (err?.name !== 'AbortError' && msg) msg.textContent = 'Share was cancelled.';
+        }
+      };
+    }
+  }
+
+  if (copyBtn) {
+    copyBtn.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        if (msg) msg.textContent = `Copied ${shareUrl}`;
+      } catch {
+        if (msg) msg.textContent = `Copy this link: ${shareUrl}`;
+      }
+    };
+  }
+}
+
+export function supportBand() {
+  const links = CONTENT.support.links;
+  return `<section class="support-strip dark" aria-labelledby="support-strip-h">
+    <div class="support-strip-copy">
+      <h2 id="support-strip-h">Support, share &amp; donate</h2>
+      <p>Testbayz is free, open source and ad-free. Share it with your team or sponsor ongoing development on GitHub.</p>
+      <p class="msg" id="share-msg" role="status"></p>
+    </div>
+    <div class="support-strip-actions">
+      <button class="btn dot" id="btn-native-share" type="button">Share Testbayz</button>
+      <button class="btn line" id="btn-copy-site" type="button">Copy link</button>
+      <a class="btn dot" href="${links.sponsor}" rel="noopener" target="_blank">Donate on GitHub</a>
+      <a class="btn line" href="${url('support')}">Support options</a>
+    </div>
+  </section>`;
+}
+
+export function supportPage(app) {
+  const s = CONTENT.support;
+  const links = s.links;
+  const shareUrl = encodeURIComponent(getShareUrl());
+  const shareTitle = encodeURIComponent('Testbayz — Free Online Keyboard, Mic, Webcam & Speed Tests');
+  const shareBody = encodeURIComponent(`Check your keyboard, mic, camera, speakers, screen and internet speed right in your browser (zero install, local-only privacy): ${getShareUrl()}`);
+
+  app.innerHTML =
+    head(s.h1, s.intro) +
+    `<section class="support-grid" aria-label="Support, share and donate actions">
+      <article class="support-card">
+        <div class="support-card-head">
+          <span class="pillar-icon-box" aria-hidden="true">${iconSvg(INFO_ICONS.share)}</span>
+          <h2>Share Testbayz</h2>
+        </div>
+        <p>Send Testbayz to teammates before a big call, friends inspecting a used laptop, or anyone troubleshooting a mic or webcam.</p>
+        <div class="row">
+          <button class="btn dot" id="btn-native-share" type="button">Share now</button>
+          <button class="btn line" id="btn-copy-site" type="button">Copy link</button>
+        </div>
+        <ul class="share-links" aria-label="Share on social platforms">
+          <li><a href="https://x.com/intent/tweet?text=${shareTitle}&amp;url=${shareUrl}" rel="noopener" target="_blank">Post on X</a></li>
+          <li><a href="https://www.reddit.com/submit?url=${shareUrl}&amp;title=${shareTitle}" rel="noopener" target="_blank">Share on Reddit</a></li>
+          <li><a href="https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}" rel="noopener" target="_blank">LinkedIn</a></li>
+          <li><a href="mailto:?subject=${shareTitle}&amp;body=${shareBody}">Email</a></li>
+        </ul>
+        <p class="msg" id="share-msg" role="status"></p>
+      </article>
+
+      <article class="support-card support-card-accent dark">
+        <div class="support-card-head">
+          <span class="pillar-icon-box" aria-hidden="true">${iconSvg(INFO_ICONS.heart)}</span>
+          <h2>Donate &amp; sponsor</h2>
+        </div>
+        <p>Help keep Testbayz fast, independent, and 100% free of ads, paywalls, and tracking scripts.</p>
+        <ul class="info-list">${s.funds.map(f => `<li>${f}</li>`).join('')}</ul>
+        <div class="row">
+          <a class="btn dot" href="${links.sponsor}" rel="noopener" target="_blank">Sponsor on GitHub</a>
+        </div>
+      </article>
+
+      <article class="support-card">
+        <div class="support-card-head">
+          <span class="pillar-icon-box" aria-hidden="true">${iconSvg(INFO_ICONS.help)}</span>
+          <h2>Help &amp; feedback</h2>
+        </div>
+        <p>Hit a hardware issue, browser quirk, or missing keyboard layout? Check the guides first or open a ticket on GitHub.</p>
+        <div class="row">
+          <a class="btn line" href="${url('guides')}">Troubleshooting guides</a>
+          <a class="btn line" href="${links.issues}" rel="noopener" target="_blank">Report a bug</a>
+          <a class="btn line" href="${links.repo}" rel="noopener" target="_blank">GitHub repo</a>
+        </div>
+      </article>
+    </section>`;
+
+  wireShareControls(app);
+}
+
 export function renderContent(id) {
   const box = $('#content');
   const c = CONTENT.tools[id];
@@ -264,15 +385,20 @@ export function renderContent(id) {
   } else if (!id) {
     box.innerHTML = `<section class="section"><h2>How it works</h2><ol class="steps"><li><strong>Pick a test</strong>Choose one device, or start a guided check for several.</li><li><strong>Try it</strong>Press, speak, play or look, and watch what the page picks up.</li><li><strong>Keep the result</strong>Mark it working or not, then share the report if you need help.</li></ol></section>
    <section class="section"><h2>Fix a problem</h2>${guideCards(['g-mic', 'g-camera', 'g-sound'])}<p><a class="btn line" href="${url('guides')}">All guides</a></p></section>
-   <section class="section"><h2>Frequently asked questions</h2>${faqList(CONTENT.home.faq.slice(0, 3))}<p style="margin-top:var(--s4)"><a class="btn line" href="${url('faq')}">All questions</a></p></section>`;
+   <section class="section"><h2>Frequently asked questions</h2>${faqList(CONTENT.home.faq.slice(0, 3))}<p style="margin-top:var(--s4)"><a class="btn line" href="${url('faq')}">All questions</a></p></section>
+   ${supportBand()}`;
+    wireShareControls(box);
   } else if (CONTENT.guides[id]) {
     box.innerHTML = `<section class="section"><h2>More guides</h2>${guideCards(Object.keys(CONTENT.guides).filter(k => k !== id).slice(0, 3))}</section>`;
   } else if (id === 'guides') {
     box.innerHTML = `<section class="section"><h2>Troubleshooting FAQ</h2>${faqList(CONTENT.guidesFaq)}</section><section class="section"><h2>All hardware tests</h2>${toolLinks()}</section>`;
   } else if (id === 'about') {
-    box.innerHTML = `<section class="section"><h2>Questions about testbay</h2>${faqList(CONTENT.about.faq)}</section><section class="section"><h2>Explore all 11 hardware tests</h2>${toolLinks()}</section>`;
+    box.innerHTML = `<section class="section"><h2>Questions about Testbayz</h2>${faqList(CONTENT.about.faq)}</section>${supportBand()}<section class="section"><h2>Explore all 11 hardware tests</h2>${toolLinks()}</section>`;
+    wireShareControls(box);
   } else if (id === 'privacy') {
     box.innerHTML = `<section class="section"><h2>Privacy questions</h2>${faqList(CONTENT.privacy.faq)}</section><section class="section"><h2>Run a local test</h2>${toolLinks()}</section>`;
+  } else if (id === 'support') {
+    box.innerHTML = `<section class="section"><h2>Support &amp; donation FAQ</h2>${faqList(CONTENT.support.faq)}</section><section class="section"><h2>All hardware tests</h2>${toolLinks()}</section>`;
   } else if (id === 'call') {
     box.innerHTML = `<section class="section"><h2>If something is wrong</h2>${guideCards(['g-mic', 'g-camera', 'g-sound'])}</section>`;
   } else if (id === 'used') {
