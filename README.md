@@ -1,88 +1,147 @@
+<div align="center">
+
+<img src="./assets/readme-banner.jpg" alt="Testbayz — Check your gear before the call. 11 browser hardware tests. Zero installs. Local-only privacy." width="100%" />
+
+<br />
+<br />
+
 # Testbayz
 
-Browser-based hardware diagnostics for keyboards, mice, microphones, speakers, webcams, displays, touchscreens, game controllers, and internet connections — built with vanilla HTML, CSS, and ES modules with zero installs, zero accounts, and local-only privacy.
+**Fast, private browser hardware diagnostics — zero installs, zero accounts, local-only privacy.**
 
-![Testbayz banner](./og-image.png)
+<p>
+  <a href="https://github.com/ericsn-ui/testbayz"><img src="https://img.shields.io/badge/Hardware_Tests-11-0FD3C5?style=for-the-badge&logoColor=0E0E0E" alt="11 Hardware Tests" /></a>
+  <a href="https://github.com/ericsn-ui/testbayz"><img src="https://img.shields.io/badge/Static_SEO_Pages-27-1E1E1E?style=for-the-badge&labelColor=0D2B2F" alt="27 Static SEO Pages" /></a>
+  <a href="https://github.com/ericsn-ui/testbayz"><img src="https://img.shields.io/badge/Offline_PWA-Ready-1F7A4D?style=for-the-badge" alt="Offline PWA Ready" /></a>
+  <a href="https://github.com/sponsors/ericsn-ui"><img src="https://img.shields.io/badge/Sponsor-GitHub_Sponsors-0FD3C5?style=for-the-badge&logo=githubsponsors&logoColor=0E0E0E" alt="Sponsor on GitHub" /></a>
+</p>
 
-## Features
+<p>
+  <a href="#hardware-diagnostic-tests">11 Tests</a> &nbsp;·&nbsp;
+  <a href="#guided-workflows--reports">Workflows</a> &nbsp;·&nbsp;
+  <a href="#run-locally">Run Locally</a> &nbsp;·&nbsp;
+  <a href="#seo--multi-page-build">SEO Build</a> &nbsp;·&nbsp;
+  <a href="#privacy-architecture">Privacy</a> &nbsp;·&nbsp;
+  <a href="#support-share--donate">Support &amp; Donate</a>
+</p>
 
-### 11 Hardware Diagnostic Tests
-- **Keyboard test (`/keyboard-test/`)** — 6 keyboard layouts, Windows/Mac labels, stuck-key detection, and 5 mechanical/typewriter Web Audio keystroke sound packs (`classic-mechanical`, `cream-thock`, `soft-linear`, `tactile-click`, `vintage-typewriter`) with volume control and preview.
-- **Mouse test (`/mouse-test/`)** — Left, middle, right, and side button tracking, scroll wheel detection, 50 ms double-click switch bounce warnings, and cinematic click-pulse/scroll-wave feedback.
-- **Microphone test (`/mic-test/`)** — Live waveform and input meter, noise/level/distortion check, 4 read-aloud voice-testing paragraphs, customizable recording durations (5 s presets up to custom seconds/minutes), playback, and local download.
-- **Speaker test (`/speaker-test/`)** — Interactive line-art stereo monitor layout, direct L/R/Both playback, blind left-and-right channel verification, pitch/volume sliders, and keyboard shortcuts (`L`, `B`, `R`, `Esc`).
-- **Webcam test (`/webcam-test/`)** — Live camera preview, resolution and FPS readout, single vs. side-by-side mirror comparison, `0°`/`90°`/`180°`/`270°` rotation, `1×`–`2×` zoom, vertical flip, framing grid, camera switcher, and PNG snapshot export.
-- **Dead pixel test (`/dead-pixel-test/`)** — Full-screen solid colors, gradients, and uniformity checks with fault marking.
-- **Touchscreen test (`/touchscreen-test/`)** — Edge-to-edge full-screen grid sweep and multi-touch finger counter.
-- **Gamepad test (`/gamepad-test/`)** — Auto-detecting live line-art SVG controller layouts (`Xbox`, `PlayStation DualSense/DualShock`, `Nintendo Switch Pro`, `Generic/MFi`), OS detection, stick drift check, analog trigger fill, and rumble test.
-- **Tone generator (`/tone-generator/`)** — Sine, square, triangle, and sawtooth oscillator from 20 Hz to 20 kHz.
-- **Screen info (`/screen-info/`)** — Physical/scaled resolution, device pixel ratio, viewport size, color depth, and estimated refresh rate.
-- **Internet speed test (`/internet-speed-test/`)** — Damped logarithmic speedometer and live quadratic Bézier throughput wave (`Meter + Wave`, `Meter`, or `Wave`) measuring download, upload, ping, jitter, and loaded ping via Cloudflare (`speed.cloudflare.com`).
+</div>
 
-### Guided Workflows & Reporting
-- **Video Call Check (`/call-check/`)** — Test camera, microphone, and speakers together on one screen before a call.
-- **Guided Device Check (`/guided-check/`)** — Step through presets (`Video call`, `Work desk`, or `All`) with per-test pass/fail tracking.
-- **Buying Used Check (`/used-device-check/`)** — Physical inspection checklist (Activation Lock, IMEI, battery, ports, body) combined with browser diagnostics for phones, laptops, monitors, and controllers.
-- **Shareable Reports (`/report/`)** — Review verdicts and notes, print to PDF, export square/story summary PNG cards, or copy a client-side `#r=...` report link.
+---
 
-### Multi-Page Architecture, SEO & Offline Support
-- **27 static HTML pages** generated cleanly across tests, workflows, troubleshooting guides (`/guides/`), FAQ (`/faq/`), About (`/about/`), Privacy (`/privacy/`), and Support (`/support/`).
-- **Complete SEO metadata** on every page: canonical URLs, Open Graph and Twitter Cards, pre-rendered semantic fallback HTML, JSON-LD structured data (`WebSite`, `WebApplication`, `AboutPage`, `CollectionPage`, `ItemList`, `HowTo`, `FAQPage`, `BreadcrumbList`), `sitemap.xml`, and `robots.txt`.
-- **Offline-capable PWA** via `sw.js` and `manifest.webmanifest` (all tests work offline after first visit except the internet speed test).
-- **Oscilloscope Cyan theme** — `#0FD3C5` accent and `#0D2B2F` deep teal core over `#D6DEDE` fog and `#1E1E1E` instrument stages, paired with self-hosted `Michroma` and `Outfit` fonts (SIL Open Font License).
+## Why Testbayz?
 
-## Project Structure
+| Principle | How Testbayz delivers it |
+| :--- | :--- |
+| **Zero Friction** | Runs directly in Chrome, Edge, Safari, or Firefox — no downloads, drivers, or sign-up walls. |
+| **Local-Only Media** | Camera video, microphone audio, keystrokes, clicks, and gamepad readings stay strictly inside browser memory. |
+| **Offline-Ready** | Service Worker (`sw.js`) caches the full app shell after the first visit so every hardware test works without Wi-Fi (except Internet speed). |
+| **Search-Ready Static Site** | Ships 27 pre-rendered clean-URL HTML pages with canonical tags, Open Graph, Twitter Cards, JSON-LD schemas, `sitemap.xml`, and `robots.txt`. |
 
-```text
-testbayz/
-├── index.html                  # Home page
-├── css/                        # Modular stylesheets (base, layout, home, tests, keyboard, report, call-used, content-footer, fonts)
-├── js/
-│   ├── main.js                 # Entry point, router, Service Worker registration
-│   ├── content.js              # Copy, SEO metadata, FAQs, guides, support links, slugs
-│   ├── tools.js                # Tool registry, presets, buying-used checks
-│   ├── state.js                # Local storage state and lifecycle helpers
-│   ├── footer.js               # Interactive dotted TESTBAYZ canvas wordmark
-│   ├── pages/                  # Home, tool wrapper, guided/report, call, used, info & support pages
-│   └── tests/                  # All 11 test modules + keyboard-sounds.js + gamepad-svg.js
-├── fonts/                      # Self-hosted Michroma & Outfit WOFF2 fonts
-├── sounds/                     # 5 mechanical/typewriter audio sample packs
-├── scripts/
-│   └── build-pages.mjs         # Generates all 27 SEO HTML pages, sitemap.xml, and robots.txt
-├── <route>/index.html          # Pre-built static pages for every test, workflow, guide & support page
-├── manifest.webmanifest        # PWA manifest
-├── sw.js                       # Offline Service Worker
-├── og-image.svg / og-image.png # Social preview artwork (1200×630)
-├── sitemap.xml                 # XML sitemap (26 indexable URLs)
-└── robots.txt                  # Crawler directives
-```
+---
+
+## Hardware Diagnostic Tests
+
+| Test | Route | What you can check |
+| :--- | :--- | :--- |
+| **Keyboard** | `/keyboard-test/` | 6 layouts, Windows/Mac labels, stuck-key alerts, and 5 Web Audio mechanical & typewriter sound packs (`classic-mechanical`, `cream-thock`, `soft-linear`, `tactile-click`, `vintage-typewriter`) with volume & preview. |
+| **Mouse** | `/mouse-test/` | Left, middle, right, and side buttons, scroll wheel direction, 50 ms double-click switch bounce detection, and cinematic click-pulse/scroll-wave feedback. |
+| **Microphone** | `/mic-test/` | Live oscilloscope waveform, input meter, noise/level/distortion check, 4 read-aloud voice scripts, custom recording durations (seconds or minutes), playback, and local download. |
+| **Speakers** | `/speaker-test/` | Interactive line-art stereo studio monitor layout, L/R/Both direct playback, blind left-and-right channel check, pitch/volume controls, and keyboard shortcuts (`L`, `B`, `R`, `Esc`). |
+| **Webcam** | `/webcam-test/` | Live preview, resolution & FPS readout, Single vs. side-by-side Mirror compare, `0°`/`90°`/`180°`/`270°` rotation, `1×`–`2×` zoom, vertical flip, framing grid, camera switcher, and PNG snapshot export. |
+| **Dead Pixels** | `/dead-pixel-test/` | Full-screen solid colors, gradients, uniformity & backlight bleed checks with on-screen fault marking. |
+| **Touchscreen** | `/touchscreen-test/` | Edge-to-edge full-screen drag sweep to catch dead touch zones plus live multi-touch finger counter. |
+| **Gamepad** | `/gamepad-test/` | Auto-detecting live line-art SVG controller layouts (`Xbox`, `PlayStation DualSense/DualShock`, `Nintendo Switch Pro`, `Generic/MFi`), OS detection, stick drift check, analog trigger fill, and rumble test. |
+| **Tone Generator** | `/tone-generator/` | Precision Web Audio oscillator (`sine`, `square`, `triangle`, `sawtooth`) from `20 Hz` to `20 kHz`. |
+| **Screen Info** | `/screen-info/` | Physical/scaled resolution, device pixel ratio, viewport size, color depth, and estimated refresh rate. |
+| **Internet Speed** | `/internet-speed-test/` | Smooth damped logarithmic speedometer & live quadratic Bézier throughput wave (`Meter + Wave`, `Meter`, or `Wave`) measuring download, upload, ping, jitter, and loaded ping via Cloudflare (`speed.cloudflare.com`). |
+
+---
+
+## Guided Workflows & Reports
+
+| Workflow | Route | Best for |
+| :--- | :--- | :--- |
+| **Video Call Check** | `/call-check/` | Verifying camera, microphone, and speakers together on one screen two minutes before a Zoom, Meet, or Teams call. |
+| **Guided Device Check** | `/guided-check/` | Stepping through `Video call`, `Work desk`, or `All` presets with pass/fail verdicts and notes. |
+| **Buying Used Check** | `/used-device-check/` | Inspecting second-hand phones, laptops, monitors, or controllers (Activation Lock, IMEI, battery, ports, body + browser tests). |
+| **Diagnostic Report** | `/report/` | Printing to PDF, exporting square (`1:1`) or story (`9:16`) PNG summary cards, or copying a client-side `#r=...` report link. |
+| **Troubleshooting Guides** | `/guides/` | 6 step-by-step fix guides for silent mics, black webcams, missing audio, dead keys, double-clicking mice, and choppy video calls. |
+
+---
 
 ## Run Locally
 
-No build step or package installation is required to preview the site. Serve the project root with any static HTTP server:
+No build step or `npm install` is needed. Serve the repository root with any static HTTP server:
 
 ```bash
+git clone https://github.com/ericsn-ui/testbayz.git
+cd testbayz
 python3 -m http.server 8123
 ```
 
-Then open [http://127.0.0.1:8123/](http://127.0.0.1:8123/).
+Open **[http://127.0.0.1:8123/](http://127.0.0.1:8123/)** in your browser.
 
-## Rebuild Static Pages & SEO for Your Domain
+---
 
-Canonical URLs, Open Graph tags, `sitemap.xml`, and `robots.txt` default to `https://testbayz.app`. To regenerate all 27 pages for your own domain (requires Node.js 18+):
+## SEO & Multi-Page Build
+
+Canonical URLs, Open Graph tags, `sitemap.xml`, and `robots.txt` default to `https://testbayz.app`. Regenerate all **27 static HTML pages** for your own domain (Node.js 18+):
 
 ```bash
 SITE_URL=https://yourdomain.com node scripts/build-pages.mjs
 ```
 
-## Privacy
+<details>
+<summary><strong>View Project Structure</strong></summary>
 
-Camera previews, microphone recordings, keyboard presses, mouse clicks, touch inputs, and controller readings stay strictly in local browser memory. Verdicts, notes, and layout preferences are stored only in `localStorage` and can be wiped in one click from `/privacy/`, `/`, or `/report/`. Outbound network traffic occurs only when you start the Internet Speed Test (`speed.cloudflare.com`).
+```text
+testbayz/
+├── index.html                    # Home page
+├── assets/
+│   └── readme-banner.jpg         # Widescreen README hero showcase
+├── css/                          # Modular stylesheets (Oscilloscope Cyan #0FD3C5 + Deep Teal #0D2B2F)
+├── js/
+│   ├── main.js                   # Entry point, router, Service Worker registration
+│   ├── content.js                # Copy, SEO metadata, FAQs, guides, support links, slugs
+│   ├── tools.js                  # Tool registry, presets, buying-used checks
+│   ├── state.js                  # Local storage state & lifecycle helpers
+│   ├── footer.js                 # Interactive dotted TESTBAYZ canvas wordmark
+│   ├── pages/                    # Home, tool wrapper, guided/report, call, used, info & support
+│   └── tests/                    # All 11 test modules + keyboard-sounds.js + gamepad-svg.js
+├── fonts/                        # Self-hosted Michroma & Outfit WOFF2 (SIL OFL)
+├── sounds/                       # 5 mechanical & typewriter audio sample packs
+├── scripts/
+│   └── build-pages.mjs           # Generates all 27 SEO HTML pages, sitemap.xml, and robots.txt
+├── <route>/index.html            # Pre-built static pages for every test, workflow, guide & support
+├── manifest.webmanifest          # PWA manifest
+├── sw.js                         # Offline Service Worker
+├── og-image.png / og-image.svg   # Social share artwork (1200×630)
+├── sitemap.xml                   # XML sitemap (26 indexable URLs)
+└── robots.txt                    # Crawler directives
+```
+
+</details>
+
+---
+
+## Privacy Architecture
+
+- **Hardware feeds stay local:** Camera video, microphone audio, key presses, mouse events, touch traces, and gamepad axes never leave your browser.
+- **One-click storage wipe:** Saved verdicts, history, notes, and layouts stay in `localStorage` only and can be cleared anytime from `/privacy/`, `/`, or `/report/`.
+- **Single external diagnostic:** Outbound network traffic occurs only when you start the Internet Speed Test (`speed.cloudflare.com`).
+- **Hash-only shared links:** Shared report links store data inside the URL `#r=...` fragment, which browsers never send to web servers.
+
+---
 
 ## Support, Share & Donate
 
 Testbayz is completely free, open source, and built without ads, paywalls, or tracking scripts.
 
-- **Donate / Sponsor:** [Sponsor on GitHub](https://github.com/sponsors/ericsn-ui) to support zero-ad hosting, new hardware diagnostics, and cross-browser maintenance.
-- **Share Testbayz:** Send [https://github.com/ericsn-ui/testbayz](https://github.com/ericsn-ui/testbayz) (or use the one-click **Share** & **Copy link** buttons on `/support/` and the home page) to teammates before calls or friends inspecting used hardware.
-- **Need help or found a bug?** Check `/guides/` or open an issue at [github.com/ericsn-ui/testbayz/issues](https://github.com/ericsn-ui/testbayz/issues).
+<div align="center">
+
+| Support & Feedback | Share Testbayz | Donate & Sponsor |
+| :---: | :---: | :---: |
+| Found a hardware bug or want a new keyboard/controller layout?<br /><br />[**Open a GitHub Issue →**](https://github.com/ericsn-ui/testbayz/issues) | Help a teammate before a call or a friend buying a used laptop.<br /><br />[**Share Repo Link →**](https://github.com/ericsn-ui/testbayz) | Keep Testbayz fast, independent, and 100% ad-free.<br /><br />[**Sponsor on GitHub →**](https://github.com/sponsors/ericsn-ui) |
+
+</div>
